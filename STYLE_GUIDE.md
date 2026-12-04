@@ -558,6 +558,10 @@ Uživatel upřesnil, že schválený náhled měl tři černé siluety. Barevný
 
 Na výslovné přání uživatele používá první Download karta černou siluetu Apple namísto původního symbolu App Store A. Důvodem je uživatelova vizuální preference. Zůstává současná velikost po zmenšení o 15 % (54,4 / 40,8 / 45,9 px), zarovnání v kartě, nápis App Store a neinteraktivní Coming soon. Jde o dekorativní lokální SVG, ostatní dvě ikony se nemění. Rozsah: Download EN a lokální CS, assets/store-marks/apple.svg a záznam původu. Publikace zahrnuje EN; rozpracovaný český web zůstává lokální.
 
+### 2026-12-04 — Veřejný App Store odkaz
+
+Po vydání iPadOS verze používá karta App Store na anglické Download stránce stejný odkazový styl a stav Available now jako Google Play. Celá karta otevírá veřejný listing v App Storu. Pořadí obchodů a černá silueta Apple odpovídají dosavadnímu rozložení.
+
 ## Text pro nové vlákno
 
 Před úpravou bybartonek.com si přečti `bybartonek-site/AGENTS.md` a `bybartonek-site/STYLE_GUIDE.md` (v samotném repozitáři webu jsou to `AGENTS.md` a `STYLE_GUIDE.md`) a ověř aktuální `styles.css` / `docs.css`. Manuál popisuje současný kód; historické důvody považuj za neznámé, pokud nejsou zaznamenané v části „Rozhodnutí a jejich důvody“. Zachovej stávající tokeny a vzory; nepřidávej další font nebo barvu bez důvodu. Po změně ověř dotčené stránky na desktopu i mobilu a zapiš nové potvrzené důvody do manuálu. Pracuj pouze v samostatném repozitáři `bybartonek-site`.
