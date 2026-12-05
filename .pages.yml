@@ -78,7 +78,7 @@ content:
         type: select
         options:
           multiple: true
-          values: [Windows, Android, Web]
+          values: [iPadOS, macOS, Windows, Android, Web]
       - name: thumbnail
         label: Thumbnail / social image
         type: image
