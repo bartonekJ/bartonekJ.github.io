@@ -1,1 +1,4 @@
 _preview/
+.wrangler/
+_traffic/wrangler.toml
+_traffic/.secrets/

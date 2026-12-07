@@ -562,6 +562,10 @@ Na výslovné přání uživatele používá první Download karta černou silue
 
 Po vydání iPadOS verze používá karta App Store na anglické Download stránce stejný odkazový styl a stav Available now jako Google Play. Celá karta otevírá veřejný listing v App Storu. Pořadí obchodů a černá silueta Apple odpovídají dosavadnímu rozložení.
 
+### 2026-12-07 — Lokální přehled návštěvnosti JB_Drill
+
+Soukromý přehled používá barvy veřejného webu a drží zobrazení sekcí a kliknutí do obchodů ve dvou samostatných blocích, aby se nesčítaly různé typy výsledků. Denní tabulka má na desktopu pruhy pro rychlé porovnání kliknutí. Na úzké obrazovce je schovaný pouze graf a číselné hodnoty zůstávají dostupné. Náhled a provozní dokumentace jsou v `_traffic/`.
+
 ## Text pro nové vlákno
 
 Před úpravou bybartonek.com si přečti `bybartonek-site/AGENTS.md` a `bybartonek-site/STYLE_GUIDE.md` (v samotném repozitáři webu jsou to `AGENTS.md` a `STYLE_GUIDE.md`) a ověř aktuální `styles.css` / `docs.css`. Manuál popisuje současný kód; historické důvody považuj za neznámé, pokud nejsou zaznamenané v části „Rozhodnutí a jejich důvody“. Zachovej stávající tokeny a vzory; nepřidávej další font nebo barvu bez důvodu. Po změně ověř dotčené stránky na desktopu i mobilu a zapiš nové potvrzené důvody do manuálu. Pracuj pouze v samostatném repozitáři `bybartonek-site`.

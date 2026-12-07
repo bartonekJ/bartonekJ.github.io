@@ -63,6 +63,9 @@ async function startServer() {
     await page.route('https://www.googletagmanager.com/**', (route) => {
       route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
     });
+    await context.route('https://stats.bybartonek.com/**', (route) => {
+      route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': baseUrl } });
+    });
 
     await page.goto(`${baseUrl}/jb-drill/download/`);
     const banner = page.locator('.measurement-consent');
@@ -199,6 +202,9 @@ async function startServer() {
 
     await page.locator('[data-google-ads-consent="granted"]').click();
     await page.goto(`${baseUrl}/jb-drill/`);
+    assert.equal(await overviewBanner.isVisible(), true);
+    assert.match(await overviewBanner.textContent(), /Optional website and advertising measurement/);
+    await page.locator('[data-google-ads-consent="granted"]').click();
     assert.equal(await overviewBanner.isHidden(), true);
     assert.equal(await page.evaluate(() => window.dataLayer.some((entry) =>
       entry[0] === 'consent' && entry[1] === 'update' && entry[2].ad_storage === 'granted')), true);

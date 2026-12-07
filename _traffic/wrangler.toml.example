@@ -1,0 +1,23 @@
+name = "bybartonek-traffic"
+main = "worker.mjs"
+compatibility_date = "2026-10-26"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "stats.bybartonek.com", custom_domain = true }]
+
+[observability]
+enabled = false
+
+[vars]
+WEBSITE_ORIGIN = "https://bybartonek.com"
+
+[assets]
+directory = "./assets"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bybartonek-traffic"
+database_id = "REPLACE_WITH_NEW_D1_DATABASE_ID"
