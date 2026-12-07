@@ -135,6 +135,33 @@ async function startServer() {
     const overviewCommands = await page.evaluate(() => window.dataLayer.map((entry) => Array.from(entry)));
     assert(overviewCommands.some((entry) => entry[0] === 'config' && entry[1] === 'AW-18439118692'));
 
+    const appStoreDownload = page.locator('[data-app-store-download]');
+    const publicAppStoreUrl = 'https://apps.apple.com/app/id6826026010';
+    const demandGen = 'jbd_campaign=24398961816';
+    await page.goto(`${baseUrl}/jb-drill/download/`);
+    assert.equal(await appStoreDownload.getAttribute('href'), publicAppStoreUrl);
+    await page.goto(`${baseUrl}/jb-drill/download/?jbd_campaign=24315008341`);
+    assert.equal(await appStoreDownload.getAttribute('href'), publicAppStoreUrl);
+    await page.goto(`${baseUrl}/jb-drill/download/?${demandGen}&gclid=synthetic`);
+    const campaignLink = new URL(await appStoreDownload.getAttribute('href'));
+    assert.equal(campaignLink.origin, 'https://apps.apple.com');
+    assert(campaignLink.pathname.endsWith('/id6826026010'));
+    assert.deepEqual(Object.fromEntries(campaignLink.searchParams), {
+      pt: '129666515', ct: 'jbd-demand-gen-us-ca', mt: '8'
+    });
+    assert.equal(await appStoreDownload.getAttribute('data-google-ads-conversion'), null);
+    await page.goto(`${baseUrl}/jb-drill/?${demandGen}&gclid=synthetic#features`);
+    const downloadLinks = await page.locator('a[href*="/jb-drill/download/"]').evaluateAll((links) => links.map((link) => link.href));
+    assert.equal(downloadLinks.length, 2);
+    assert(downloadLinks.every((link) => link === `${baseUrl}/jb-drill/download/?${demandGen}`));
+    await page.locator('header a[href*="/jb-drill/download/"]').first().click();
+    assert.equal(await appStoreDownload.getAttribute('href'), campaignLink.href);
+    const featuresLink = new URL(await page.locator('.footer-links a').filter({ hasText: 'Features' }).getAttribute('href'));
+    assert.equal(featuresLink.searchParams.get('jbd_campaign'), '24398961816');
+    assert.equal(featuresLink.hash, '#features');
+    await page.goto(`${baseUrl}/jb-drill/download/`);
+    assert.equal(await appStoreDownload.getAttribute('href'), publicAppStoreUrl);
+
     const updatesTemplate = await fs.readFile(path.join(siteRoot, '_includes', 'updates-document.html'), 'utf8');
     assert(updatesTemplate.includes("gtag('config', 'AW-18439118692')"));
     assert(updatesTemplate.includes("'/google-ads.js?v=20261001-2'"));
